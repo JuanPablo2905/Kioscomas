@@ -1,0 +1,30 @@
+/* Franja de fiestas de Kiosco+. Colores de la marca: petróleo, mostaza, papel y sello. */
+.kp-fiestas{position:relative;overflow:hidden;background:#1C4A44;color:#F6F1E7;padding:30px 52px 14px;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+.kp-fiestas__contenido{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center}
+.kp-fiestas__titulo{font:600 22px/1.1 Fraunces,Georgia,serif;color:#E3A23C;letter-spacing:-.02em}
+.kp-fiestas__texto{font-size:14px;opacity:.92}
+.kp-fiestas__cta{background:#E3A23C;color:#2A241E;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px}
+.kp-fiestas__cta:hover{background:#F6F1E7}
+.kp-fiestas__cerrar{position:absolute;right:14px;top:50%;transform:translateY(-35%);background:transparent;border:0;color:#F6F1E7;font-size:24px;cursor:pointer;opacity:.7;line-height:1}
+.kp-fiestas__cerrar:hover{opacity:1}
+/* guirnalda de lucecitas */
+.kp-fiestas__luces{position:absolute;left:0;right:0;top:0;height:24px;display:flex;justify-content:space-around;
+  background:radial-gradient(ellipse at 50% -40%,transparent 62%,#2A241E 63%,#2A241E 67%,transparent 68%) 0 0/120px 24px repeat-x}
+.kp-fiestas__luces span{width:9px;height:13px;border-radius:50%;margin-top:calc(8px + 6px * sin(var(--i) * 1rad));
+  background:#B8412F;box-shadow:0 0 8px currentColor;color:#B8412F;animation:kp-titila 1.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.23s)}
+.kp-fiestas__luces span:nth-child(4n+2){background:#E3A23C;color:#E3A23C}
+.kp-fiestas__luces span:nth-child(4n+3){background:#2E8B57;color:#2E8B57}
+.kp-fiestas__luces span:nth-child(4n){background:#3A7CC9;color:#3A7CC9}
+@keyframes kp-titila{0%,100%{opacity:1;filter:brightness(1.1)}50%{opacity:.45;filter:brightness(.8)}}
+/* Año Nuevo: papelitos que caen */
+.kp-fiestas--anionuevo::before,.kp-fiestas--anionuevo::after{content:"";position:absolute;inset:-40px 0 0;pointer-events:none;
+  background-image:radial-gradient(#E3A23C 2px,transparent 3px),radial-gradient(#B8412F 2px,transparent 3px),radial-gradient(#F6F1E7 1.5px,transparent 2.5px);
+  background-size:90px 70px,130px 90px,70px 60px;background-position:0 0,40px 20px,20px 35px;animation:kp-papelitos 6s linear infinite;opacity:.55}
+.kp-fiestas--anionuevo::after{animation-duration:9s;background-position:30px 10px,70px 40px,50px 5px}
+@keyframes kp-papelitos{to{transform:translateY(70px)}}
+@media (prefers-reduced-motion:reduce){.kp-fiestas__luces span,.kp-fiestas--anionuevo::before,.kp-fiestas--anionuevo::after{animation:none}}
+@media (max-width:640px){.kp-fiestas{padding:28px 40px 12px}.kp-fiestas__texto{display:none}}
+/* Gorrito sobre el logo del menú (solo en fiestas). PublicSiteNav agrega la clase "brand--fiestas" solo durante las fiestas. */
+.brand--fiestas{position:relative;display:inline-block}
+.brand--fiestas::after{content:"";position:absolute;width:30px;height:30px;right:-6px;top:-12px;transform:rotate(14deg);
+  background:url("./gorrito-navidad.svg") center/contain no-repeat}

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ArrowRight, Download, LogIn, Menu, X } from "lucide-react";
+import { temporadaFiestas } from "./FiestasBanner.jsx";
 
 const links = [
   { id: "inicio", label: "Inicio", href: "./" },
@@ -39,7 +40,7 @@ export function PublicSiteNav({
 
   return (
     <nav className="nav public-site-nav" aria-label="Navegación principal">
-      <a className="brand" href="./" onClick={close}>
+      <a className={temporadaFiestas() ? "brand brand--fiestas" : "brand"} href="./" onClick={close}>
         <img src={`${base}kiosco-plus-lockup-principal.svg`} alt="Kiosco+" />
       </a>
 
